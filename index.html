@@ -84,7 +84,7 @@
 
   <article class="slide top" data-slide="7">
     <div class="video-title">Inglés en la vida real</div>
-    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232562?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Inglés en la vida real"></iframe></div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232562?badge=0&autopause=1&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Inglés en la vida real"></iframe></div>
     <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
     <button class="continue" data-next>Continuar →</button>
   </article>
@@ -106,7 +106,7 @@
 
   <article class="slide top" data-slide="10">
     <div class="video-title">Personas reales hablando inglés</div>
-    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232612?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Personas reales hablando inglés"></iframe></div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232612?badge=0&autopause=1&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Personas reales hablando inglés"></iframe></div>
     <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
     <button class="continue" data-next>Continuar →</button>
   </article>
@@ -125,7 +125,7 @@
 
   <article class="slide top" data-slide="12">
     <div class="video-title">Corrección de pronunciación</div>
-    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232655?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Corrección de pronunciación"></iframe></div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232655?badge=0&autopause=1&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Corrección de pronunciación"></iframe></div>
     <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
     <button class="continue" data-next>Continuar →</button>
   </article>
@@ -150,14 +150,31 @@
 
   <article class="slide top final" data-slide="15">
     <div class="video-title">Tu camino para hablar inglés</div>
-    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232738?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Tu camino para hablar inglés"></iframe></div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232738?badge=0&autopause=1&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Tu camino para hablar inglés"></iframe></div>
     <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
     <button class="continue" id="finalCta">Continuar →</button>
   </article>
 </section></main>
 <script>
   const slides=[...document.querySelectorAll('.slide')],bar=document.getElementById('bar'),count=document.getElementById('count');let current=0;
-  function show(i){if(i<0||i>=slides.length)return;slides[current].classList.remove('active');current=i;slides[current].classList.add('active');bar.style.width=((current+1)/slides.length*100)+'%';count.textContent=(current+1)+' / '+slides.length;window.scrollTo({top:0,behavior:'smooth'});}
+  function pauseAllVideos(){
+    document.querySelectorAll('.video-shell iframe').forEach(iframe=>{
+      iframe.contentWindow?.postMessage(
+        JSON.stringify({method:'pause'}),
+        'https://player.vimeo.com'
+      );
+    });
+  }
+  function show(i){
+    if(i<0||i>=slides.length)return;
+    pauseAllVideos();
+    slides[current].classList.remove('active');
+    current=i;
+    slides[current].classList.add('active');
+    bar.style.width=((current+1)/slides.length*100)+'%';
+    count.textContent=(current+1)+' / '+slides.length;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
   document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
   document.querySelectorAll('[data-auto]').forEach(b=>b.addEventListener('click',()=>{b.classList.add('selected');b.setAttribute('aria-pressed','true');setTimeout(()=>show(current+1),320)}));
   document.querySelectorAll('.multi .option').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('selected');b.setAttribute('aria-pressed',b.classList.contains('selected'))}));
