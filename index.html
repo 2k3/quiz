@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11151f">
+  <title>Fluidos en Clase de Inglés</title>
+  <meta name="description" content="Descubre una forma natural de aprender inglés con un recorrido interactivo de 15 pasos.">
+  <meta property="og:title" content="Fluidos en Clase de Inglés">
+  <meta property="og:description" content="Descubre una forma natural de aprender inglés.">
+  <style>
+    :root{--bg:#121722;--card:#fff;--ink:#11151f;--muted:#bcc3cf;--green:#00ef82;--yellow:#ffc400;--orange:#ffab00;--radius:16px}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff}
+    body{min-height:100svh}.app{width:100%;min-height:100svh;display:grid;place-items:center}.stage{width:100%;min-height:100svh;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));overflow:hidden}
+    .progress-wrap{display:flex;align-items:center;gap:11px;max-width:520px;width:100%;margin:0 auto 20px}.track{height:7px;border-radius:99px;background:#e3e6eb;flex:1;overflow:hidden}.bar{height:100%;background:var(--green);border-radius:inherit;transition:width .35s ease}.count{font-size:12px;font-weight:800;color:#cfd4dc;min-width:34px;text-align:right}
+    .slide{display:none;flex:1;width:100%;max-width:520px;margin:auto;animation:enter .35s ease}.slide.active{display:flex;flex-direction:column;justify-content:center}.slide.top{justify-content:flex-start}
+    @keyframes enter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+    h1,h2,p{margin-top:0}h1,h2{font-weight:900;line-height:1.12;text-align:center;letter-spacing:-.025em}h1{font-size:clamp(27px,7vw,39px);margin-bottom:17px}h2{font-size:clamp(24px,6.3vw,35px);margin-bottom:22px}.lead{font-size:17px;line-height:1.48;text-align:center;color:#eef1f5;margin:0 auto 24px;max-width:430px}.eyebrow{text-align:center;color:#d8dde4;font-size:15px;font-style:italic;line-height:1.45;margin-bottom:12px}.accent{color:var(--orange)}mark{background:#fff000;color:#10141c;padding:0 .12em}.hero{display:block;max-width:min(100%,380px);max-height:43svh;object-fit:contain;margin:0 auto 22px}.hero.rounded{border-radius:15px}.hero.small{max-height:150px}.hero.medium{max-height:250px}
+    .options{display:grid;gap:12px;margin:0 0 20px}.option{appearance:none;border:1px solid #dfe3e8;background:var(--card);color:var(--ink);min-height:59px;width:100%;border-radius:12px;padding:13px 46px 13px 17px;text-align:left;font-size:15px;font-weight:650;line-height:1.25;position:relative;box-shadow:0 3px 12px #0002;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}.option:active{transform:scale(.985)}.option::after{content:'→';position:absolute;right:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#f2f3f5;font-size:16px}.option .emoji{font-size:20px;margin-right:10px}.option.selected{border-color:var(--green);background:#f1fff8}.multi .option::after{content:'○'}.multi .option.selected::after{content:'✓';background:var(--green);color:#082d1e;font-weight:900}
+    .continue{border:0;border-radius:9px;background:var(--yellow);color:#171400;font-size:15px;font-weight:900;min-height:52px;width:100%;padding:14px 20px;cursor:pointer;box-shadow:0 7px 20px #0004;margin-top:auto}.continue:active{transform:translateY(1px)}.continue[disabled]{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#c9ced6;font-size:13px;margin:12px 0 18px}.video-shell{width:min(100%,340px);margin:0 auto 10px;border-radius:15px;overflow:hidden;background:#05070b;box-shadow:0 14px 35px #0008;aspect-ratio:9/14.5}.video-shell iframe{width:100%;height:100%;border:0;display:block}.video-title{text-align:center;font-size:13px;font-weight:800;color:#dfe4eb;margin-bottom:10px}.big-callout{text-align:center;font-size:clamp(27px,7vw,38px);font-weight:900;line-height:1.2;margin-bottom:22px}.subtle{text-align:center;color:#d5dae1;font-size:15px;line-height:1.45}.final .continue{margin-top:8px}.screenreader{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+    @media(min-width:760px){body{background:radial-gradient(circle at 50% 20%,#263044 0,#121722 55%)}.stage{min-height:min(880px,94vh);max-width:470px;border:1px solid #ffffff1a;border-radius:26px;padding:28px 30px;box-shadow:0 30px 80px #0008;background:#141923}.hero{max-height:340px}.slide{min-height:690px}.continue{margin-top:18px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="app"><section class="stage" aria-live="polite">
+  <div class="progress-wrap"><div class="track"><div class="bar" id="bar"></div></div><div class="count" id="count"></div></div>
+
+  <article class="slide active" data-slide="1">
+    <img class="hero" src="assets/slide1.png" alt="Claudio explicando que mostrará cómo aprender inglés de forma natural y sin cursos">
+    <p class="lead">Antes, necesito entender<br>en qué punto estás<br>para mostrarte exactamente<br>lo que te va a funcionar.</p>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide" data-slide="2">
+    <h2>¿Cuál de estas frases describe mejor tu relación con el inglés?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">🤔</span>Entiendo un poco, pero no hablo</button>
+      <button class="option" data-auto><span class="emoji">😬</span>Hablo poco y con miedo</button>
+      <button class="option" data-auto><span class="emoji">😓</span>Estudié, pero no me sale natural</button>
+      <button class="option" data-auto><span class="emoji">❌</span>Nunca logré aprender</button>
+    </div>
+  </article>
+
+  <article class="slide" data-slide="3">
+    <h2>¿Qué es lo que más te frustra cuando intentas hablar inglés?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">🧠</span>Pensar en español antes de hablar</button>
+      <button class="option" data-auto><span class="emoji">👂</span>No entender cuando hablan rápido</button>
+      <button class="option" data-auto><span class="emoji">🗣️</span>Pronunciar mal</button>
+      <button class="option" data-auto><span class="emoji">🤷</span>Saber palabras, pero no usarlas</button>
+    </div>
+  </article>
+
+  <article class="slide" data-slide="4">
+    <h2>¿Qué ya intentaste para aprender inglés?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">📘</span>Cursos tradicionales</button>
+      <button class="option" data-auto><span class="emoji">📱</span>Apps gratuitas</button>
+      <button class="option" data-auto><span class="emoji">🎧</span>Videos / podcasts</button>
+      <button class="option" data-auto><span class="emoji">😮‍💨</span>Todo eso y nada funcionó</button>
+    </div>
+  </article>
+
+  <article class="slide top" data-slide="5">
+    <h2>¿Cómo te gustaría usar el inglés en tu vida en 2026?</h2>
+    <p class="subtle">Puedes elegir más de una opción</p>
+    <div class="options multi">
+      <button class="option"><span class="emoji">✈️</span>Viajar sin depender de nadie</button>
+      <button class="option"><span class="emoji">💼</span>Conseguir mejores oportunidades de trabajo</button>
+      <button class="option"><span class="emoji">🎬</span>Ver películas y series sin subtítulos</button>
+      <button class="option"><span class="emoji">🌎</span>Comunicarme con personas de otros países</button>
+      <button class="option"><span class="emoji">🎓</span>Estudiar fuera o acceder a contenido avanzado</button>
+      <button class="option"><span class="emoji">✅</span>Todas las anteriores</button>
+    </div>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide" data-slide="6">
+    <img class="hero rounded medium" src="assets/slide6.png" alt="Claudio frente a un micrófono en un estudio">
+    <div class="big-callout">Ahora te voy a mostrar<br>el secreto para aprender<br>inglés sin cursos</div>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide top" data-slide="7">
+    <div class="video-title">Inglés en la vida real</div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232562?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Inglés en la vida real"></iframe></div>
+    <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide" data-slide="8">
+    <h2>Después de ver estos ejemplos,<br>¿tiene sentido para ti que <span class="accent">repetir la misma palabra o frase en contextos diferentes</span> hace que se fije naturalmente?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">✅</span>Sí, totalmente</button>
+      <button class="option" data-auto><span class="emoji">🤔</span>Nunca lo había pensado así, pero sí</button>
+    </div>
+  </article>
+
+  <article class="slide" data-slide="9">
+    <img class="hero small" src="assets/slide9.png" alt="Recursos gratuitos: aplicaciones, Netflix, YouTube, periódicos y radio">
+    <div class="big-callout">Hasta aquí viste<br>una parte del proceso</div>
+    <p class="lead">Hay <mark>recursos gratuitos disponibles en internet:</mark><br>apps, sitios, series, videos y radio.</p>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide top" data-slide="10">
+    <div class="video-title">Personas reales hablando inglés</div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232612?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Personas reales hablando inglés"></iframe></div>
+    <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide top" data-slide="11">
+    <img class="hero small" src="assets/slide11.png" alt="Flecha amarilla apuntando a la izquierda">
+    <p class="eyebrow">Como acabas de ver,<br>personas reales pronunciando las frases te ayuda<br>a entender cómo suena el inglés en la vida real</p>
+    <h2>Pero dime algo con sinceridad:<br><br>¿Cómo sabes si TU pronunciación es correcta?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">🤔</span>No lo sé</button>
+      <button class="option" data-auto><span class="emoji">🤔</span>Creo que está bien, pero no estoy seguro</button>
+      <button class="option" data-auto><span class="emoji">😬</span>Siempre tengo dudas</button>
+      <button class="option" data-auto><span class="emoji">❌</span>No tengo forma de saberlo</button>
+    </div>
+  </article>
+
+  <article class="slide top" data-slide="12">
+    <div class="video-title">Corrección de pronunciación</div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232655?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Corrección de pronunciación"></iframe></div>
+    <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
+    <button class="continue" data-next>Continuar →</button>
+  </article>
+
+  <article class="slide" data-slide="13">
+    <img class="hero rounded small" src="assets/slide13.jpg" alt="Ilustración de la posición de la lengua durante la pronunciación">
+    <h2>¿Te ayudaría saber<br>en tiempo real<br>si tu pronunciación es correcta?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">✅</span>Muchísimo</button>
+      <button class="option" data-auto><span class="emoji">👍</span>Sí</button>
+    </div>
+  </article>
+
+  <article class="slide" data-slide="14">
+    <img class="hero small" src="assets/slide14.png" alt="Persona reflexionando">
+    <h2>Después de todo lo que viste hasta aquí,<br><br>¿qué tiene más sentido para ti?</h2>
+    <div class="options">
+      <button class="option" data-auto><span class="emoji">🪁</span>Seguir buscando recursos sueltos en internet, sin un camino claro</button>
+      <button class="option" data-auto><span class="emoji">🧭</span>Seguir un método basado en las técnicas de los políglotas, con las herramientas correctas y soporte (atajo que ahorra tiempo)</button>
+    </div>
+  </article>
+
+  <article class="slide top final" data-slide="15">
+    <div class="video-title">Tu camino para hablar inglés</div>
+    <div class="video-shell"><iframe src="https://player.vimeo.com/video/1151232738?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="Tu camino para hablar inglés"></iframe></div>
+    <p class="hint">Pulsa play<br>Después de ver el video, toca en continuar</p>
+    <button class="continue" id="finalCta">Continuar →</button>
+  </article>
+</section></main>
+<script>
+  const slides=[...document.querySelectorAll('.slide')],bar=document.getElementById('bar'),count=document.getElementById('count');let current=0;
+  function show(i){if(i<0||i>=slides.length)return;slides[current].classList.remove('active');current=i;slides[current].classList.add('active');bar.style.width=((current+1)/slides.length*100)+'%';count.textContent=(current+1)+' / '+slides.length;window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+  document.querySelectorAll('[data-auto]').forEach(b=>b.addEventListener('click',()=>{b.classList.add('selected');b.setAttribute('aria-pressed','true');setTimeout(()=>show(current+1),320)}));
+  document.querySelectorAll('.multi .option').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('selected');b.setAttribute('aria-pressed',b.classList.contains('selected'))}));
+  document.getElementById('finalCta').addEventListener('click',()=>{window.location.href='https://fluidosinclasedeingles.lovable.app'});
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!slides[current].querySelector('[data-auto]'))show(current+1);if(e.key==='ArrowLeft')show(current-1)});show(0);
+</script>
+</body></html>
